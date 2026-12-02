@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cloudvalid.com
+  labels:
+    app.kubernetes.io/name: cloudvalid.com
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: cloudvalid.com
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector: {}
+    - ports:
+        - port: 4321
+          protocol: TCP
