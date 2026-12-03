@@ -42,7 +42,7 @@ spec:
         - name: ankra-registry-pull
       containers:
         - name: cloudvalid-com
-          image: registry.ankra.cloud/org-ebd4ef7e-c8d3-408e-b539-7a6443df77a0/cloudvalid-com:${{ ankra.image_tag }}
+          image: registry.ankra.cloud/org-ebd4ef7e-c8d3-408e-b539-7a6443df77a0/cloudvalid.com:${{ ankra.image_tag }}
           imagePullPolicy: IfNotPresent
           securityContext:
             readOnlyRootFilesystem: true
