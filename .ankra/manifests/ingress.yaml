@@ -1,9 +1,9 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: cloudvalid.com
+  name: cloudvalid-com
   labels:
-    app.kubernetes.io/name: cloudvalid.com
+    app.kubernetes.io/name: cloudvalid-com
   annotations:
     ankra.io/generated: "true"
     cert-manager.io/cluster-issuer: ${{ ankra.ingress_tls_issuer }}
@@ -12,7 +12,7 @@ spec:
   tls:
     - hosts:
         - ${{ ankra.ingress_host }}
-      secretName: cloudvalid.com-tls
+      secretName: cloudvalid-com-tls
   rules:
     - host: ${{ ankra.ingress_host }}
       http:
@@ -21,6 +21,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: cloudvalid.com
+                name: cloudvalid-com
                 port:
                   number: 80
